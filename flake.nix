@@ -9,55 +9,61 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sable-next = {
-      url = "git+https://git.sable.moe/SableClient/sable-next";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # sable-next = {
+    #   url = "git+https://git.sable.moe/SableClient/sable-next";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     zen-browser = {
-      url = "github:0xc000022070/ze-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:0xc000022070/zen-browser-flake";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     # Add more flakes here...
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
-    let user = "aurelio";
-
-    mkHost = { hostModule, homeModule, system ? "x86_64-linux" }:
-      nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs= { inherit inputs user; };
-        modules = [
-          ./modules/shared.nix
-          hostModule
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit inputs user; };
-              users.${user} = {
-                imports = [
-                  ./home/common.nix
-                  homeModule
-                ];
-              };
-            };
-          }
-        ];
-      };
-    in
-    {
-      nixosConfigurations = {
-        desktop = mkHost {
-          hostModule = ./hosts/desktop;
-          homeModule = ./home/hosts/desktop.nix;
-        };
-        laptop = mkHost {
-          hostModule = ./hosts/laptop;
-          homeModule = ./home/hosts/laptop.nix;
-        };
-      };
+  outputs = { self, nixpkgs, ... }@inputs: {
+    nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [ ./hosts/desktop ];
     };
+  };
 }
+    # let user = "aurelio";
+    #
+    # mkHost = { hostModule, homeModule, system ? "x86_64-linux" }:
+    #   nixpkgs.lib.nixosSystem {
+    #     inherit system;
+    #     specialArgs= { inherit inputs user; };
+    #     modules = [
+    #       ./modules/shared.nix
+    #       hostModule
+    #       home-manager.nixosModules.home-manager
+    #       {
+    #         home-manager = {
+    #           useGlobalPkgs = true;
+    #           useUserPackages = true;
+    #           extraSpecialArgs = { inherit inputs user; };
+    #           users.${user} = {
+    #             imports = [
+    #               ./home/common.nix
+    #               homeModule
+    #             ];
+    #           };
+    #         };
+    #       }
+    #     ];
+    #   };
+    # in
+    # {
+    #   nixosConfigurations = {
+    #     desktop = mkHost {
+    #       hostModule = ./hosts/desktop;
+    #       homeModule = ./home/hosts/desktop.nix;
+    #     };
+    #     laptop = mkHost {
+    #       hostModule = ./hosts/laptop;
+    #       homeModule = ./home/hosts/laptop.nix;
+    #     };
+    #   };
+    # };
