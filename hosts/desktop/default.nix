@@ -2,7 +2,6 @@
 { config, pkgs, ... }: {
   imports = [
     ./hardware-configuration.nix # hardware scan
-    ./packages.nix
   ];
 
   networking.hostName = "nixos";

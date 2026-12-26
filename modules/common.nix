@@ -1,6 +1,9 @@
 # nixdots/modules/common.nix
 { config, pkgs, inputs, ... }: {
-  imports = [ ./packages.nix ];
+  imports = [
+    ./core.nix
+    ./packages.nix
+  ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; # MOVE TO COMMON
   nixpkgs.config.allowUnfree = true;
@@ -45,21 +48,6 @@
     layout = "us";
     variant = "alt-intl";
   };
-  services.keyd = {
-    enable = true;
-    keyboards = {
-      default = {
-        ids = [ "*" ];
-        settings = {
-          global = { overload_tap_timeout = 200; };
-          main = {
-            esc = "capslock";
-            capslock = "esc";
-          };
-        };
-      };
-    };
-  };
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -69,18 +57,15 @@
 
   environment.systemPackages = with pkgs; [
     kitty
-    neovim
-    git
     pwvucontrol
   ];
 
   programs.nm-applet.enable = true;
   programs.hyprland.enable = true; # THESE GO TO COMMON
   programs.hyprlock.enable = true;
-  programs.fish.enable = true;
-  programs.nix-ld.enable = true;
 
   security.rtkit.enable = true;
+
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;

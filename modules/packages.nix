@@ -53,29 +53,15 @@
     mpv
     feh
     sioyek
-    github-cli
     firefox
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
     # wireguard-tools
     # protonvpn-gui
 
     # CLI and TUI
-    nh
-    lazygit
     pandoc
-    fd
-    fzf
-    bat
     btop
     bluetui
-    fastfetch
-    dust
-    tree
-    tldr
-    trashy
-    man-db
-    man-pages
-    zip
     mesa-demos
     wiki-tui
 

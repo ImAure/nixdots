@@ -13,7 +13,10 @@
     # sable-next = {
     #   url = "git+https://git.sable.moe/SableClient/sable-next";
     #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    sable = {
+      url = "git+https://git.sable.moe/SableClient/sable-next";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
