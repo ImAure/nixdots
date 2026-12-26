@@ -1,8 +1,9 @@
+# nixdots/flake.nix
 {
   description = "Multi-host NixOS configuration files";
 
   inputs = {
-    nixpgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -16,7 +17,7 @@
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
-      # inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     # Add more flakes here...
   };
@@ -25,7 +26,10 @@
     nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
-      modules = [ ./hosts/desktop ];
+      modules = [
+        ./hosts/desktop
+        ./modules/common.nix
+      ];
     };
   };
 }
