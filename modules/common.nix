@@ -2,7 +2,10 @@
 { config, pkgs, inputs, ... }: {
   imports = [
     ./core.nix
+    ./hyprland.nix
+    ./fonts.nix
     ./packages.nix
+    ./apps.nix
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; # MOVE TO COMMON
@@ -48,21 +51,6 @@
     layout = "us";
     variant = "alt-intl";
   };
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  environment.systemPackages = with pkgs; [
-    kitty
-    pwvucontrol
-  ];
-
-  programs.nm-applet.enable = true;
-  programs.hyprland.enable = true; # THESE GO TO COMMON
-  programs.hyprlock.enable = true;
 
   security.rtkit.enable = true;
 

@@ -21,61 +21,11 @@
     };
   };
 
-  fonts.packages = with pkgs; [
-    noto-fonts-color-emoji
-    font-awesome
-    nerd-fonts.fira-code
-    nerd-fonts.iosevka
-    source-han-sans
-  ];
 
   environment.systemPackages = with pkgs; [
     # Hyprland/Wayland tools
-    mako
-    libnotify
-    wofi
-    waybar
-    cava
-    wl-clipboard
-    wev
 
-    yazi
-    nautilus
 
-    hypridle
-    hyprpaper
-    hyprshot
-    hyprcursor
-    catppuccin-cursors.mochaRosewater
-
-    discord
-    spotify
-    mpv
-    feh
-    sioyek
-    firefox
-    inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
-    # wireguard-tools
-    # protonvpn-gui
-
-    # CLI and TUI
-    pandoc
-    btop
-    bluetui
-    mesa-demos
-    wiki-tui
-
-    # Productivity
-    darktable
-    gimp
-    siril
-    krita
-    (texliveMedium.withPackages ( ps: with ps; [
-      collection-mathscience
-      collection-latexextra
-      memoir
-      texdoc
-    ]))
 
     # LOL
     cmatrix
@@ -85,8 +35,6 @@
     dotacat
   ];
 
-  programs.steam.enable = true;
-  programs.gamescope.enable = true;
 
 
 }

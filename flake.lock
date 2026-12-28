@@ -61,14 +61,14 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "sable": "sable",
+        "sable-next": "sable-next",
         "zen-browser": "zen-browser"
       }
     },
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
-          "sable",
+          "sable-next",
           "nixpkgs"
         ]
       },
@@ -86,7 +86,7 @@
         "type": "github"
       }
     },
-    "sable": {
+    "sable-next": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
