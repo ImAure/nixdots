@@ -1,10 +1,10 @@
 # nixdots/hosts/desktop/default.nix
 { config, pkgs, ... }: {
   imports = [
-    ./hardware-configuration.nix # hardware scan
+    ./hardware-configuration.nix # auto hardware scan
   ];
 
-  networking.hostName = "nixos";
+  networking.hostName = "desktop";
   system.stateVersion = "26.11"; # DO NOT CHANGE
 
   boot.loader = {
