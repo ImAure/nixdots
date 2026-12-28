@@ -6,6 +6,7 @@
     man-db
     man-pages
     zip
+    unzip
     trashy
 
     tree
