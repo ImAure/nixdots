@@ -32,8 +32,8 @@
 
   services.greetd = {
       enable = true;
-      settings.terminal.vt = "current";
-      default.session = {
+      settings.terminal.vt = 1;
+      settings.default.session = {
         command = "${pkgs.tuigreet}/bin/tuigreet --time --remember-session --cmd start-hyprland";
         user = "greeter";
       };
