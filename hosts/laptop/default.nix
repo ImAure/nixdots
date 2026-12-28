@@ -12,7 +12,7 @@
     efi.canTouchEfiVariables = true;
   };
 
-  service.tlp.enable = true;
+  services.tlp.enable = true;
   environment.systemPackages = with pkgs; [
     brightnessctl
   ];

@@ -7,7 +7,8 @@
     proton-vpn
 
     discord
-    inputs.sable-next.packages."${pkgs.stdenv.hostPlatform.system}".sable-desktop
+    # inputs.sable-next.packages."${pkgs.stdenv.hostPlatform.system}".sable-desktop
+    sable-desktop
 
     spotify
 

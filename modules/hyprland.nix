@@ -31,12 +31,14 @@
   };
 
   services.greetd = {
-      enable = true;
-      settings.terminal.vt = 1;
-      settings.default.session = {
+    enable = true;
+    settings = {
+      terminal.vt = 1;
+      default_session = {
         command = "${pkgs.tuigreet}/bin/tuigreet --time --remember-session --cmd start-hyprland";
         user = "greeter";
       };
+    };
   };
 
   environment.systemPackages = with pkgs; [

@@ -61,50 +61,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "sable-next": "sable-next",
         "zen-browser": "zen-browser"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "sable-next",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798101307,
-        "narHash": "sha256-haDRG2CRLc/xHMMx4mXyP+V4gugRZKQ7KT8Dy5EJBPM=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "1d4d0e1bdcafcbabe88c47b106d403765008b47e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "sable-next": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1798476680,
-        "narHash": "sha256-+44sufguRkFJxp1H9kUSMOuKhl2A2VAy4prEEcS6hX8=",
-        "ref": "refs/heads/main",
-        "rev": "e5def3de4372110addcffac2942e6d454059a078",
-        "revCount": 9839,
-        "type": "git",
-        "url": "https://git.sable.moe/SableClient/sable-next"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.sable.moe/SableClient/sable-next"
       }
     },
     "zen-browser": {

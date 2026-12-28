@@ -15,10 +15,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sable-next = {
-      url = "git+https://git.sable.moe/SableClient/sable-next";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # sable-next = {
+    #   url = "git+https://git.sable.moe/SableClient/sable-next";
+    #   # inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     # more flakes here...
   };
