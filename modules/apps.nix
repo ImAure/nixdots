@@ -1,5 +1,5 @@
+# nixdots/modules/apps.nix
 { config, pkgs, inputs, ... }: {
-
   environment.systemPackages = with pkgs; [
     firefox
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
@@ -24,19 +24,23 @@
       memoir
       texdoc
     ]))
-
   ];
 
   nixpkgs.overlays = [
     (final: prev: {
       proton-vpn = prev.proton-vpn.overrideAttrs (old: {
-        dontCheckPythonMetadata = true;
+        dontCheckPythonMetadata  =  true ;
         pythonMetadataCheckPhase = "true";
       });
     })
   ];
 
-  programs.steam.enable = true;
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  programs.steam.enable     = true;
   programs.gamescope.enable = true;
   programs.ente-auth.enable = true;
 }

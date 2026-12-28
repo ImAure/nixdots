@@ -14,13 +14,24 @@
     ripgrep
     fastfetch
     dust
+    btop
     tldr
 
     git
     github-cli
     lazygit
 
+    wiki-tui
+
+
     nh
+
+    # LOL
+    cmatrix
+    cowsay
+    sl
+    remind
+    dotacat
   ];
 
   programs = {
