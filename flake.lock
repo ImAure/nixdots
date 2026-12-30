@@ -1,26 +1,45 @@
 {
   "nodes": {
-    "home-manager": {
+    "hjem": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1798411770,
-        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
+        "lastModified": 1798581216,
+        "narHash": "sha256-185V9XkUsBkIVpNO/pWF8sZcXdtsko5lJCEwOBiPu2E=",
+        "owner": "feel-co",
+        "repo": "hjem",
+        "rev": "c498394da46e48fd817dfeefe513ad60fadaab23",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
+        "owner": "feel-co",
+        "repo": "hjem",
         "type": "github"
       }
     },
-    "home-manager_2": {
+    "hjem-impure": {
+      "inputs": {
+        "hjem": [],
+        "nixpkgs": []
+      },
+      "locked": {
+        "lastModified": 1798550213,
+        "narHash": "sha256-G1yChOtbVbN2/m2NH5GcBN3w1y7cTONp8FlBUmqKEKM=",
+        "owner": "Rexcrazy804",
+        "repo": "hjem-impure",
+        "rev": "ca3eaa0b01f72836df39c8e313d7801cdacde30b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Rexcrazy804",
+        "repo": "hjem-impure",
+        "type": "github"
+      }
+    },
+    "home-manager": {
       "inputs": {
         "nixpkgs": [
           "zen-browser",
@@ -59,14 +78,15 @@
     },
     "root": {
       "inputs": {
-        "home-manager": "home-manager",
+        "hjem": "hjem",
+        "hjem-impure": "hjem-impure",
         "nixpkgs": "nixpkgs",
         "zen-browser": "zen-browser"
       }
     },
     "zen-browser": {
       "inputs": {
-        "home-manager": "home-manager_2",
+        "home-manager": "home-manager",
         "nixpkgs": [
           "nixpkgs"
         ]

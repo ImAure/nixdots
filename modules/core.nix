@@ -7,6 +7,7 @@
     man-pages
     zip
     unzip
+    gcc
     trashy
 
     tree

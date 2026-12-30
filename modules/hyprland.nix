@@ -63,6 +63,7 @@
     feh
     bluetui
     mesa-demos
+    sunsetr
   ];
 
   programs.nm-applet.enable = true;

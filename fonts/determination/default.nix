@@ -7,7 +7,6 @@ pkgs.stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     find . -name "*.ttf" -exec install -Dm644 {} -t $out/share/fonts/truetype \;
-    find . -name "*.otf" -exec install -Dm644 {} -t $out/share/fonts/opentype \;
     runHook postInstall
   '';
 }
