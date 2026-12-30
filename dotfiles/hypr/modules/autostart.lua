@@ -1,5 +1,4 @@
-
-H = require("src.helpers")
+H = require("modules.helpers")
 
 hl.on("hyprland.start", function()
     for _, command in ipairs({

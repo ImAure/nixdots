@@ -46,6 +46,9 @@
     libnotify
     wofi
     waybar
+
+    quickshell
+
     cava
     wl-clipboard
     wev

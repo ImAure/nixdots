@@ -1,4 +1,4 @@
-local H = require("src.helpers")
+local H = require("modules.helpers")
 
 local home = os.getenv("HOME")
 local xdg_config = home .. "/.config"
