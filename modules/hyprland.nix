@@ -1,5 +1,6 @@
 # nixdots/modules/hyprland.nix
 { config, pkgs, inputs, ... }: {
+  programs.hyprland.enable = true;
   programs.hyprlock.enable = true;
 
   services.pipewire = {
