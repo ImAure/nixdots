@@ -1,7 +1,7 @@
 # nixdots/modules/core.nix
 { config, pkgs, ... }: {
   environment.systemPackages = with pkgs; [
-    neovim
+    vim
     bat
     man-db
     man-pages

@@ -1,6 +1,5 @@
 # nixdots/modules/hyprland.nix
 { config, pkgs, inputs, ... }: {
-  programs.hyprland.enable = true;
   programs.hyprlock.enable = true;
 
   services.pipewire = {
@@ -46,6 +45,25 @@
     libnotify
     wofi
     waybar
+
+    neovim
+    tree-sitter
+    clang-tools
+    nil
+    statix
+    vscode-langservers-extracted
+    pyright
+    ruff
+    marksman
+    texlab
+    lua-language-server
+    stylua
+    shfmt
+    rustc
+    cargo
+    rust-analyzer
+    clippy
+    rustfmt
 
     quickshell
 
